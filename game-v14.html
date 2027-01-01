@@ -17,7 +17,7 @@
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Inter",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
 body{max-width:440px;margin:0 auto;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
 button,a{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
-.app{height:100svh;display:flex;flex-direction:column;align-items:center;padding:calc(18px + var(--safet)) 16px calc(16px + var(--safeb))}
+.app{height:100svh;overflow-x:clip;display:flex;flex-direction:column;align-items:center;padding:calc(18px + var(--safet)) 16px calc(16px + var(--safeb))}
 .top{width:100%;position:relative;text-align:center}
 .name{font-weight:600;font-size:16px;letter-spacing:-.01em;color:var(--navy)}
 .level{position:absolute;right:4px;top:2px;font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums}
@@ -109,7 +109,7 @@ const DATA=store.get('palace.v1',{days:{},level:1});if(!DATA.days)DATA.days={};i
 const sizeOf=L=>Math.min(MAXN,4+L);
 const hasRound=d=>d&&d.placed&&Object.keys(d.placed).length>=4&&typeof d.score==='number';
 function lastDay(){const d=Object.keys(DATA.days).map(Number).filter(n=>n<NUM&&hasRound(DATA.days[n]));return d.length?Math.max(...d):null;}
-const save=()=>store.set('palace.v1',DATA);
+const save=()=>{if(window.PPCleared)return;store.set('palace.v1',DATA);if(window.PPReset)PPReset.refresh();};
 
 const cv=$('#cv');
 const S={phase:'idle',n:5,cur:-1,ask:-1,guide:null,placed:{},shown:{},mark:{},fly:null,pic:null,jolt:0,parts:[]};
@@ -215,5 +215,6 @@ async function game(){const day=DATA.days[NUM]||(DATA.days[NUM]={});let practise
 requestAnimationFrame(draw);game();
 })();
 </script>
+<script src="reset.js?v=1"></script>
 </body>
 </html>
