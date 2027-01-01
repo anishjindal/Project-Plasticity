@@ -109,7 +109,7 @@ const DATA=store.get('palace.v1',{days:{},level:1});if(!DATA.days)DATA.days={};i
 const sizeOf=L=>Math.min(MAXN,4+L);
 const hasRound=d=>d&&d.placed&&Object.keys(d.placed).length>=4&&typeof d.score==='number';
 function lastDay(){const d=Object.keys(DATA.days).map(Number).filter(n=>n<NUM&&hasRound(DATA.days[n]));return d.length?Math.max(...d):null;}
-const save=()=>store.set('palace.v1',DATA);
+const save=()=>{if(window.PPCleared)return;store.set('palace.v1',DATA);if(window.PPReset)PPReset.refresh();};
 
 const cv=$('#cv');
 const S={phase:'idle',n:5,cur:-1,ask:-1,guide:null,placed:{},shown:{},mark:{},fly:null,pic:null,jolt:0,parts:[]};
@@ -215,5 +215,6 @@ async function game(){const day=DATA.days[NUM]||(DATA.days[NUM]={});let practise
 requestAnimationFrame(draw);game();
 })();
 </script>
+<script src="reset.js?v=1"></script>
 </body>
 </html>
